@@ -86,6 +86,12 @@ body.portrait #rotate { display:block; }
 // ===== MYTHARA loader: chunk assembly + progress + landscape lock =====
 (function(){
   const counts={'index.wasm':18,'index.pck':22};
+  // Versi build dari hash isi file; di-stamp tools/stamp_loader.py tiap build.
+  // Query ?v= mencegah cache browser mencampur chunk lama dan baru.
+  const BUILD_VERSION='e8bf78769c3c-ff9a6dd1';
+  const EXPECTED={'index.wasm':{size:32012415,sha256:'ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0'},'index.pck':{size:40929216,sha256:'e8bf78769c3cabbd28b7c0db7d835087084cab07d7e215f355ed8e11d593f024'}};
+  const VERSION=BUILD_VERSION+'-'+counts['index.pck']+'-'+EXPECTED['index.pck'].size;
+  const origFetch=window.fetch.bind(window);
   // Approx total base64 chars (2.5M per chunk) for a smooth percentage.
   const totalChunks=counts['index.wasm']+counts['index.pck'];
   let doneChunks=0;
@@ -121,32 +127,76 @@ body.portrait #rotate { display:block; }
     if(cur>0&&total>0) enginePct=Math.min(100,cur/total*100); render();
   };
 
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  async function fetchChunk(name,i,round){
+    let lastErr=null;
+    for(let attempt=0;attempt<4;attempt++){
+      try{
+        const bust=(round||attempt)?'&r='+round+'-'+attempt:'';
+        const r=await origFetch('chunks/'+name+'.'+i+'.b64?v='+VERSION+bust,
+          {cache:(round||attempt)?'reload':'default'});
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        const text=await r.text();
+        if(i<counts[name]-1&&text.length!==2500000)
+          throw new Error('ukuran bagian tidak cocok');
+        if(i===counts[name]-1&&(text.length===0||text.length>2500000))
+          throw new Error('ukuran bagian terakhir tidak cocok');
+        return text;
+      }catch(e){
+        lastErr=e;
+        if(attempt<3) await sleep(500*(attempt+1)*(attempt+1));
+      }
+    }
+    throw new Error('Gagal mengunduh '+name+' bagian '+i+
+      ' ('+(lastErr?lastErr.message:'?')+')');
+  }
+  async function sha256Hex(bytes){
+    if(!(window.crypto&&crypto.subtle)) return null;
+    const digest=await crypto.subtle.digest('SHA-256',bytes);
+    return Array.from(new Uint8Array(digest))
+      .map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
   async function assemble(name){
     if(cache[name]) return cache[name];
     if(pending[name]) return pending[name];
     pending[name]=(async()=>{
-      const parts=new Array(counts[name]);
-      let next=0;
-      async function worker(){
-        while(next<counts[name]){
-          const i=next++;
-          const r=await fetch('chunks/'+name+'.'+i+'.b64');
-          if(!r.ok) throw new Error('Gagal mengunduh '+name+' bagian '+i);
-          parts[i]=await r.text();
-          doneChunks++; downloadPct=doneChunks/totalChunks*100; render();
+      // Ronde ulang bila hasil rakitan tidak cocok (chunk lama/baru tercampur
+      // di cache): unduh lagi dengan bypass cache sampai hash-nya benar.
+      for(let round=0;round<3;round++){
+        const parts=new Array(counts[name]);
+        let next=0;
+        async function worker(){
+          while(next<counts[name]){
+            const i=next++;
+            parts[i]=await fetchChunk(name,i,round);
+            doneChunks++; downloadPct=doneChunks/totalChunks*100; render();
+          }
+        }
+        await Promise.all([worker(),worker(),worker(),worker()]);
+        try{
+          const bin=atob(parts.join(''));
+          const bytes=new Uint8Array(bin.length);
+          for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+          const exp=EXPECTED[name];
+          if(exp.size&&bytes.length!==exp.size)
+            throw new Error('ukuran '+name+' tidak cocok');
+          const hash=await sha256Hex(bytes);
+          if(exp.sha256&&hash&&hash!==exp.sha256)
+            throw new Error('hash '+name+' tidak cocok');
+          cache[name]=bytes; return bytes;
+        }catch(e){
+          doneChunks-=counts[name];
+          downloadPct=doneChunks/totalChunks*100; render();
+          if(round===2) throw new Error('File '+name+' tidak cocok dengan '+
+            'versi ini (cache lama tercampur) — muat ulang halaman.');
+          await sleep(800*(round+1));
         }
       }
-      await Promise.all([worker(),worker(),worker(),worker()]);
-      const b64=parts.join('');
-      const bin=atob(b64); const bytes=new Uint8Array(bin.length);
-      for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
-      cache[name]=bytes; return bytes;
     })();
     return pending[name];
   }
-  const origFetch=window.fetch.bind(window);
   window.fetch=async function(input,init){
-    const url=typeof input==='string'?input:(input&&input.url)||'';
+    const url=(typeof input==='string'?input:(input&&input.url)||'').split('?')[0];
     for(const name of Object.keys(counts)){
       if(url.endsWith(name)){
         const bytes=await assemble(name);
@@ -203,7 +253,7 @@ body.portrait #rotate { display:block; }
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":40659056,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":40929216,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
