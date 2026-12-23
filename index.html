@@ -72,12 +72,12 @@ body.portrait #rotate { display:block; }
 
 		<div id="loader">
 			<div id="logo"><h1>MYTHARA</h1><p><span class="gem">◆</span> REALMS OF ETERNITY <span class="gem">◆</span></p></div>
-			<div id="rotate"><span class="phone">📱</span><br>Putar HP-mu ke landscape<br>untuk bermain dengan nyaman</div>
+			<div id="rotate"><span class="phone">📱</span><br>Rotate your phone to landscape<br>to play comfortably</div>
 			<div id="panel">
 				<div id="tip"></div>
 				<div id="barwrap"><div id="bar"></div></div>
-				<div id="status-line">Menyiapkan dunia Elarion… 0%</div>
-				<button id="startbtn">▶&nbsp; MULAI BERMAIN</button>
+				<div id="status-line">Preparing the world of Elarion… 0%</div>
+				<button id="startbtn">▶&nbsp; START PLAYING</button>
 			</div>
 			<div id="notice"></div>
 		</div>
@@ -85,11 +85,11 @@ body.portrait #rotate { display:block; }
 		<script>
 // ===== MYTHARA loader: chunk assembly + progress + landscape lock =====
 (function(){
-  const counts={'index.wasm':18,'index.pck':22};
+  const counts={'index.wasm':18,'index.pck':23};
   // Versi build dari hash isi file; di-stamp tools/stamp_loader.py tiap build.
   // Query ?v= mencegah cache browser mencampur chunk lama dan baru.
-  const BUILD_VERSION='e8bf78769c3c-ff9a6dd1';
-  const EXPECTED={'index.wasm':{size:32012415,sha256:'ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0'},'index.pck':{size:40929216,sha256:'e8bf78769c3cabbd28b7c0db7d835087084cab07d7e215f355ed8e11d593f024'}};
+  const BUILD_VERSION='2d964bacdf13-ff9a6dd1';
+  const EXPECTED={'index.wasm':{size:32012415,sha256:'ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0'},'index.pck':{size:42604548,sha256:'2d964bacdf137c4629fc32e48c7065a618d498177058df715535c935812a28ab'}};
   const VERSION=BUILD_VERSION+'-'+counts['index.pck']+'-'+EXPECTED['index.pck'].size;
   const origFetch=window.fetch.bind(window);
   // Approx total base64 chars (2.5M per chunk) for a smooth percentage.
@@ -103,13 +103,13 @@ body.portrait #rotate { display:block; }
   let downloadPct=0, enginePct=0, ready=false, started=false;
 
   const tips=[
-    '<b>Tips:</b> Ikuti penanda ◆ emas menuju tujuan quest-mu.',
-    '<b>Tips:</b> Serangan monster ada cincin merahnya — dodge untuk menghindar!',
-    '<b>Tips:</b> Tombol AUTO membantumu berburu dan mengambil loot.',
-    '<b>Tips:</b> Makin dalam masuk wilayah monster, makin kuat musuhnya.',
-    '<b>Tips:</b> Pecahan Eternal Core tersembunyi di tempat-tempat istimewa.',
-    '<b>Tips:</b> Minum potion saat HP rendah, tombolnya akan menyala.',
-    '<b>Tips:</b> Eldoria aman — istirahat, belanja, dan upgrade di sana.',
+    '<b>Tips:</b> Follow the gold ◆ marker to your quest objective.',
+    '<b>Tips:</b> Monster attacks show a red ring — dodge to avoid them!',
+    '<b>Tips:</b> The AUTO button helps you hunt and pick up loot.',
+    '<b>Tips:</b> The deeper you go into monster territory, the stronger the enemies.',
+    '<b>Tips:</b> Eternal Core shards hide in special places.',
+    '<b>Tips:</b> Drink a potion at low HP; its button will glow.',
+    '<b>Tips:</b> Eldoria is safe — rest, shop, and upgrade there.',
   ];
   let tipIdx=Math.floor(Math.random()*tips.length);
   function showTip(){ tipEl.style.opacity=0;
@@ -119,9 +119,9 @@ body.portrait #rotate { display:block; }
   function render(){
     const pct=Math.min(100,Math.floor(downloadPct*0.9+enginePct*0.1));
     bar.style.width=pct+'%';
-    if(!ready) line.textContent='Mengunduh dunia Elarion… '+pct+'%  ('+doneChunks+'/'+totalChunks+' bagian)';
+    if(!ready) line.textContent='Downloading the world of Elarion… '+pct+'%  ('+doneChunks+'/'+totalChunks+' parts)';
     else if(!started) line.textContent='Dunia Elarion siap! Ketuk MULAI BERMAIN';
-    else line.textContent='Memasuki Elarion… '+pct+'%';
+    else line.textContent='Entering Elarion… '+pct+'%';
   }
   window.__mytharaEngineProgress=function(cur,total){
     if(cur>0&&total>0) enginePct=Math.min(100,cur/total*100); render();
@@ -138,16 +138,16 @@ body.portrait #rotate { display:block; }
         if(!r.ok) throw new Error('HTTP '+r.status);
         const text=await r.text();
         if(i<counts[name]-1&&text.length!==2500000)
-          throw new Error('ukuran bagian tidak cocok');
+          throw new Error('part size mismatch');
         if(i===counts[name]-1&&(text.length===0||text.length>2500000))
-          throw new Error('ukuran bagian terakhir tidak cocok');
+          throw new Error('last part size mismatch');
         return text;
       }catch(e){
         lastErr=e;
         if(attempt<3) await sleep(500*(attempt+1)*(attempt+1));
       }
     }
-    throw new Error('Gagal mengunduh '+name+' bagian '+i+
+    throw new Error('Failed to download '+name+' part '+i+
       ' ('+(lastErr?lastErr.message:'?')+')');
   }
   async function sha256Hex(bytes){
@@ -160,7 +160,7 @@ body.portrait #rotate { display:block; }
     if(cache[name]) return cache[name];
     if(pending[name]) return pending[name];
     pending[name]=(async()=>{
-      // Ronde ulang bila hasil rakitan tidak cocok (chunk lama/baru tercampur
+      // Ronde ulang bila hasil rakitan mismatch (chunk lama/baru tercampur
       // di cache): unduh lagi dengan bypass cache sampai hash-nya benar.
       for(let round=0;round<3;round++){
         const parts=new Array(counts[name]);
@@ -179,16 +179,16 @@ body.portrait #rotate { display:block; }
           for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
           const exp=EXPECTED[name];
           if(exp.size&&bytes.length!==exp.size)
-            throw new Error('ukuran '+name+' tidak cocok');
+            throw new Error('size of '+name+' mismatch');
           const hash=await sha256Hex(bytes);
           if(exp.sha256&&hash&&hash!==exp.sha256)
-            throw new Error('hash '+name+' tidak cocok');
+            throw new Error('hash '+name+' mismatch');
           cache[name]=bytes; return bytes;
         }catch(e){
           doneChunks-=counts[name];
           downloadPct=doneChunks/totalChunks*100; render();
-          if(round===2) throw new Error('File '+name+' tidak cocok dengan '+
-            'versi ini (cache lama tercampur) — muat ulang halaman.');
+          if(round===2) throw new Error('File '+name+' does not match '+
+            'this version (stale cache mixed in) — reload the page.');
           await sleep(800*(round+1));
         }
       }
@@ -238,7 +238,7 @@ body.portrait #rotate { display:block; }
     if(isTouch){ startBtn.style.display='block'; }
     else begin(); // Desktop: langsung masuk tanpa ketukan.
   }).catch(err=>{
-    line.textContent='Gagal memuat: '+err.message+' — periksa koneksi lalu muat ulang halaman.';
+    line.textContent='Failed to load: '+err.message+' — check your connection and reload the page.';
   });
   window.__mytharaLoaderDone=function(){
     const l=document.getElementById('loader');
@@ -253,7 +253,7 @@ body.portrait #rotate { display:block; }
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":40929216,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":42604548,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -276,7 +276,7 @@ const engine = new Engine(GODOT_CONFIG);
 			]).then(() => { window.location.reload(); })
 			.catch((err) => { console.error('Error while registering service worker:', err); });
 		} else {
-			window.__mytharaLoaderError('Browser ini belum mendukung fitur yang dibutuhkan MYTHARA: ' + missing.join(', '));
+			window.__mytharaLoaderError('This browser does not support features MYTHARA needs: ' + missing.join(', '));
 		}
 	} else {
 		window.__mytharaStart = function () {
