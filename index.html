@@ -112,7 +112,7 @@ body {
 		<script>
 // Assemble chunked wasm/pck (GitHub upload limits) and serve via fetch override.
 (function(){
-  const counts={'index.wasm':18,'index.pck':15};
+  const counts={'index.wasm':18,'index.pck':17};
   const cache={};
   async function assemble(name){
     if(cache[name]) return cache[name];
