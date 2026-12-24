@@ -85,11 +85,11 @@ body.portrait #rotate { display:block; }
 		<script>
 // ===== MYTHARA loader: chunk assembly + progress + landscape lock =====
 (function(){
-  const counts={'index.wasm':18,'index.pck':31};
+  const counts={'index.wasm':18,'index.pck':21};
   // Versi build dari hash isi file; di-stamp tools/stamp_loader.py tiap build.
   // Query ?v= mencegah cache browser mencampur chunk lama dan baru.
-  const BUILD_VERSION='5b80773e3d31-ff9a6dd1';
-  const EXPECTED={'index.wasm':{size:32012415,sha256:'ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0'},'index.pck':{size:57402964,sha256:'5b80773e3d3158c9d28b4a93449873074dc75faa85c45890bde193bd9319d681'}};
+  const BUILD_VERSION='7d600c23201b-ff9a6dd1';
+  const EXPECTED={'index.wasm':{size:32012415,sha256:'ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0'},'index.pck':{size:39049660,sha256:'7d600c23201b7788e3889556f200d0e739b3a9e0a039629e1a1b41b78a74ee4e'}};
   const VERSION=BUILD_VERSION+'-'+counts['index.pck']+'-'+EXPECTED['index.pck'].size;
   const origFetch=window.fetch.bind(window);
   // Approx total base64 chars (2.5M per chunk) for a smooth percentage.
@@ -253,7 +253,7 @@ body.portrait #rotate { display:block; }
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":57402964,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":39049660,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
