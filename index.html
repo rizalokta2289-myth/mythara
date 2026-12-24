@@ -88,8 +88,8 @@ body.portrait #rotate { display:block; }
   const counts={'index.wasm':18,'index.pck':21};
   // Versi build dari hash isi file; di-stamp tools/stamp_loader.py tiap build.
   // Query ?v= mencegah cache browser mencampur chunk lama dan baru.
-  const BUILD_VERSION='cbc6efa51f0e-ff9a6dd1';
-  const EXPECTED={'index.wasm':{size:32012415,sha256:'ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0'},'index.pck':{size:38936028,sha256:'cbc6efa51f0eda1163554560c155c64d698defbb4e71fe303a93345bce979f16'}};
+  const BUILD_VERSION='27210efcf5df-ff9a6dd1';
+  const EXPECTED={'index.wasm':{size:32012415,sha256:'ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0'},'index.pck':{size:38942796,sha256:'27210efcf5df5c073547c2f3d0fc41c5b6b79c7d801c42d2c63d92085c04c69b'}};
   const VERSION=BUILD_VERSION+'-'+counts['index.pck']+'-'+EXPECTED['index.pck'].size;
   const origFetch=window.fetch.bind(window);
   // Approx total base64 chars (2.5M per chunk) for a smooth percentage.
@@ -253,7 +253,7 @@ body.portrait #rotate { display:block; }
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":38936028,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":38942796,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
