@@ -115,11 +115,11 @@ html.festival #festival-tag { display:inline-block; }
 		<script>
 // ===== MYTHARA loader: chunk assembly + progress + landscape lock =====
 (function(){
-  const counts={'index.wasm':18,'index.pck':30};
+  const counts={'index.wasm':18,'index.pck':31};
   // Versi build dari hash isi file; di-stamp tools/stamp_loader.py tiap build.
   // Query ?v= mencegah cache browser mencampur chunk lama dan baru.
-  const BUILD_VERSION='dd4fc0c7f238-ff9a6dd1';
-  const EXPECTED={'index.wasm':{size:32012415,sha256:'ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0'},'index.pck':{size:54949140,sha256:'dd4fc0c7f238fa9c15fd1574846180fa253d8d358b36356bfd4260a53e9a1dbd'}};
+  const BUILD_VERSION='8050f248fa1c-ff9a6dd1';
+  const EXPECTED={'index.wasm':{size:32012415,sha256:'ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0'},'index.pck':{size:57136524,sha256:'8050f248fa1cf4872e1d11c7b33de418253f3e0cc89c5f3f950ac41d8213dd4e'}};
   const VERSION=BUILD_VERSION+'-'+counts['index.pck']+'-'+EXPECTED['index.pck'].size;
   const origFetch=window.fetch.bind(window);
   // Approx total base64 chars (2.5M per chunk) for a smooth percentage.
@@ -301,7 +301,7 @@ html.festival #festival-tag { display:inline-block; }
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":54949140,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":57136524,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
