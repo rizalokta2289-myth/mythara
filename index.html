@@ -29,7 +29,10 @@ body { color:#fff; background:#0b0d1a; overflow:hidden; touch-action:none;
 #logo p { margin:.1em 0 0; font-size:min(3.4vw,20px); letter-spacing:.55em; text-indent:.55em;
 	color:#ffeec2; text-shadow:0 2px 8px rgba(0,0,0,.9); font-weight:600; }
 #logo .gem { color:#7fe7dc; text-shadow:0 0 12px rgba(127,231,220,.9); }
-#panel { width:min(680px,88vw); margin-bottom:5vh; text-align:center; }
+#panel { width:min(680px,92vw); box-sizing:border-box; margin-bottom:max(4vh,env(safe-area-inset-bottom));
+	text-align:center; background:rgba(5,8,25,.78); border:1px solid rgba(243,210,122,.55);
+	border-radius:18px; padding:16px 20px 14px; box-shadow:0 8px 32px rgba(0,0,0,.65);
+	backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
 #tip { min-height:1.5em; font-size:min(3.6vw,17px); color:#f5ead0;
 	text-shadow:0 1px 6px rgba(0,0,0,.95); margin-bottom:14px; transition:opacity .4s; }
 #tip b { color:#f3d27a; }
@@ -43,7 +46,12 @@ body { color:#fff; background:#0b0d1a; overflow:hidden; touch-action:none;
 	background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
 	background-size:200% 100%; animation:shine 1.4s linear infinite; }
 @keyframes shine { from{background-position:180% 0} to{background-position:-80% 0} }
-#status-line { margin-top:10px; font-size:min(3.4vw,15px); color:#e8dcbb;
+#meta-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px; }
+#version-line { font-size:min(3.2vw,14px); color:#cfc4a3; letter-spacing:.03em;
+	text-shadow:0 1px 5px rgba(0,0,0,.95); text-align:left; word-break:break-all; }
+#percent { font-size:min(8vw,34px); line-height:1; font-weight:800; color:#f3d27a;
+	text-shadow:0 2px 10px rgba(0,0,0,.95), 0 0 18px rgba(243,210,122,.45); }
+#status-line { margin-top:6px; font-size:min(3.8vw,16px); font-weight:600; color:#fff3d6;
 	text-shadow:0 1px 5px rgba(0,0,0,.95); letter-spacing:.04em; }
 #startbtn { display:none; margin:4px auto 0; cursor:pointer; border:2px solid #f3d27a;
 	border-radius:999px; padding:16px 54px; font-size:min(5.5vw,24px); font-weight:800;
@@ -106,6 +114,7 @@ html.festival #festival-tag { display:inline-block; }
 			<div id="panel">
 				<div id="tip"></div>
 				<div id="barwrap"><div id="bar"></div></div>
+				<div id="meta-row"><div id="version-line">Version …</div><div id="percent">0%</div></div>
 				<div id="status-line">Preparing the world of Elarion… 0%</div>
 				<button id="startbtn">▶&nbsp; START PLAYING</button>
 			</div>
@@ -128,6 +137,8 @@ html.festival #festival-tag { display:inline-block; }
   const cache={}; const pending={};
   const bar=document.getElementById('bar');
   const line=document.getElementById('status-line');
+  const percentEl=document.getElementById('percent');
+  document.getElementById('version-line').textContent='Version '+BUILD_VERSION;
   const tipEl=document.getElementById('tip');
   const startBtn=document.getElementById('startbtn');
   let downloadPct=0, enginePct=0, ready=false, started=false;
@@ -166,7 +177,7 @@ html.festival #festival-tag { display:inline-block; }
 
   function render(){
     const pct=Math.min(100,Math.floor(downloadPct*0.9+enginePct*0.1));
-    bar.style.width=pct+'%';
+    bar.style.width=pct+'%'; percentEl.textContent=pct+'%';
     if(!ready) line.textContent='Downloading the world of Elarion… '+pct+'%  ('+doneChunks+'/'+totalChunks+' parts)';
     else if(!started) line.textContent='Elarion is ready! Tap START PLAYING';
     else line.textContent='Entering Elarion… '+pct+'%';
