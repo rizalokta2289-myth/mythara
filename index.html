@@ -118,8 +118,8 @@ html.festival #festival-tag { display:inline-block; }
   const counts={'index.wasm':18,'index.pck':31};
   // Versi build dari hash isi file; di-stamp tools/stamp_loader.py tiap build.
   // Query ?v= mencegah cache browser mencampur chunk lama dan baru.
-  const BUILD_VERSION='8050f248fa1c-ff9a6dd1';
-  const EXPECTED={'index.wasm':{size:32012415,sha256:'ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0'},'index.pck':{size:57136524,sha256:'8050f248fa1cf4872e1d11c7b33de418253f3e0cc89c5f3f950ac41d8213dd4e'}};
+  const BUILD_VERSION='d9c0eea865ef-ff9a6dd1';
+  const EXPECTED={'index.wasm':{size:32012415,sha256:'ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0'},'index.pck':{size:57153372,sha256:'d9c0eea865ef726b2ca62bd74a6997a65b4bf88c66b7b36bca1f14c565be1db7'}};
   const VERSION=BUILD_VERSION+'-'+counts['index.pck']+'-'+EXPECTED['index.pck'].size;
   const origFetch=window.fetch.bind(window);
   // Approx total base64 chars (2.5M per chunk) for a smooth percentage.
@@ -301,7 +301,7 @@ html.festival #festival-tag { display:inline-block; }
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":57136524,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":57153372,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
