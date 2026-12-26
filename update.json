@@ -1,0 +1,39 @@
+{
+  "build": 1798265740,
+  "version": "e302e108c1db-ff9a6dd1",
+  "pck": {
+    "size": 53440116,
+    "sha256": "e302e108c1dbb4a762f1012cfcd0f160fb7e74c198a5359de500c930974f4513",
+    "chunks": [
+      "chunks/index.pck.0.b64",
+      "chunks/index.pck.1.b64",
+      "chunks/index.pck.2.b64",
+      "chunks/index.pck.3.b64",
+      "chunks/index.pck.4.b64",
+      "chunks/index.pck.5.b64",
+      "chunks/index.pck.6.b64",
+      "chunks/index.pck.7.b64",
+      "chunks/index.pck.8.b64",
+      "chunks/index.pck.9.b64",
+      "chunks/index.pck.10.b64",
+      "chunks/index.pck.11.b64",
+      "chunks/index.pck.12.b64",
+      "chunks/index.pck.13.b64",
+      "chunks/index.pck.14.b64",
+      "chunks/index.pck.15.b64",
+      "chunks/index.pck.16.b64",
+      "chunks/index.pck.17.b64",
+      "chunks/index.pck.18.b64",
+      "chunks/index.pck.19.b64",
+      "chunks/index.pck.20.b64",
+      "chunks/index.pck.21.b64",
+      "chunks/index.pck.22.b64",
+      "chunks/index.pck.23.b64",
+      "chunks/index.pck.24.b64",
+      "chunks/index.pck.25.b64",
+      "chunks/index.pck.26.b64",
+      "chunks/index.pck.27.b64",
+      "chunks/index.pck.28.b64"
+    ]
+  }
+}
