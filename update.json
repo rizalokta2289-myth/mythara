@@ -1,9 +1,9 @@
 {
-  "build": 1798474107,
-  "version": "a72ce8272128-ff9a6dd1",
+  "build": 1798499262,
+  "version": "d55b4ccfa970-ff9a6dd1",
   "pck": {
-    "size": 65120864,
-    "sha256": "a72ce8272128dfa693acf504f8a6847d5ae4f8b64691fc8a850d7f06d1694b95",
+    "size": 65116848,
+    "sha256": "d55b4ccfa9706fddedd095ca426ce1175d538c8f36ee1d8316e0e88d559098f2",
     "chunks": [
       "chunks/index.pck.0.b64",
       "chunks/index.pck.1.b64",
