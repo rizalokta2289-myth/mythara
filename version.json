@@ -1,14 +1,14 @@
 {
-  "build": 1798527987,
-  "version": "8f20add3ec1a-ff9a6dd1",
+  "build": 1798531385,
+  "version": "3e754353dcce-ff9a6dd1",
   "min_engine_version": "4.8",
   "min_permissions_version": 1,
   "requires_new_apk": false,
   "apk_url": "https://muse.ai/files/1603844402806822/1870516984069012/2dunutxfn5usbcmcz04sdm5w/MYTHARA-title-v346.apk",
   "apk_version_code": 4,
   "pck": {
-    "size": 68856704,
-    "sha256": "8f20add3ec1a4bda66f26651c820191033ade0be0b6ba04ee5ae1840a3e5ebde",
+    "size": 117938600,
+    "sha256": "3e754353dcceaa7acc24620d58fa0e9755b581224026c758c80fbd572cd23dc5",
     "chunks": [
       "chunks/index.pck.0.b64",
       "chunks/index.pck.1.b64",
@@ -46,8 +46,34 @@
       "chunks/index.pck.33.b64",
       "chunks/index.pck.34.b64",
       "chunks/index.pck.35.b64",
-      "chunks/index.pck.36.b64"
+      "chunks/index.pck.36.b64",
+      "chunks/index.pck.37.b64",
+      "chunks/index.pck.38.b64",
+      "chunks/index.pck.39.b64",
+      "chunks/index.pck.40.b64",
+      "chunks/index.pck.41.b64",
+      "chunks/index.pck.42.b64",
+      "chunks/index.pck.43.b64",
+      "chunks/index.pck.44.b64",
+      "chunks/index.pck.45.b64",
+      "chunks/index.pck.46.b64",
+      "chunks/index.pck.47.b64",
+      "chunks/index.pck.48.b64",
+      "chunks/index.pck.49.b64",
+      "chunks/index.pck.50.b64",
+      "chunks/index.pck.51.b64",
+      "chunks/index.pck.52.b64",
+      "chunks/index.pck.53.b64",
+      "chunks/index.pck.54.b64",
+      "chunks/index.pck.55.b64",
+      "chunks/index.pck.56.b64",
+      "chunks/index.pck.57.b64",
+      "chunks/index.pck.58.b64",
+      "chunks/index.pck.59.b64",
+      "chunks/index.pck.60.b64",
+      "chunks/index.pck.61.b64",
+      "chunks/index.pck.62.b64"
     ]
   },
-  "signature": "sPIl0RD4pGOzeO/KTdrNcjNUGf2D607y0bhiF24fnh7WBKUAKNNG+lNYPtmYiPIyR0zEJQT0trwwr209AiGZ87oSYkmV7jdxWRCLJ2SZ62Fw5UXmGYu15sSYEcoFw3J4Iw5ZyWzQ4wNTj3dC5m3YjCvaep0jiyQS3c5+/5Grd3Mqs5yt6npj9Xpg6eSyD5Kt7aHn4lTVD3gUzgkaOlI6KarQm8v0HNvTtc9H2KDo6QzzsHNoqXat9/+x+bXEm4awVkkfFqvZlpJZ0NrvevkOVdA5jX194b6RNUPoRaWAXXDN1InasYoE6naZ3VFXCYmjNqso8ZvbJsWn4AFf7vWbeA=="
+  "signature": "EAdQos9uS8eL5INhkdJYC0WUQBzuNnoScuUf4ffWM7I4wkKUtTit3M+oADJCtzhQTGqXXXmrScLZfwC8eyNPBi0TVsfOYwFnsPuSo+yOCmOke+Dzy5DEgwrDNNXggJVDXYqmOoeMFRaL9wnUFRaGQxXq1MjDnx/aXZiQEXRVUPSLXnuTE4xdBwatyzSGx0fC5yr6GgQULdA9X3S2qKjPuUAt47LBbA1OXWrBtpZAiolQNnuVccKg/qZcPL2CBxlvLY15paMhnyVFaBQSM9VXyk64hXHjMl9PzefagShlQPH3NJTMQFDH0+kFSkZ39FKI0gQcYLZoIKeeC7zzyg6ytA=="
 }
