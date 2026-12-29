@@ -132,7 +132,7 @@ html.festival #festival-tag { display:inline-block; }
 			<div id="panel">
 				<div id="tip"></div>
 				<div id="barwrap"><div id="bar"></div></div>
-				<div id="meta-row"><div id="version-line">Version 565759882767-ff9a6dd1</div><div id="percent">0%</div></div>
+				<div id="meta-row"><div id="version-line">Version 2821ecc5ae81-ff9a6dd1</div><div id="percent">0%</div></div>
 				<div id="status-line">Preparing the world of Elarion… 0%</div>
 				<button id="startbtn">▶&nbsp; START PLAYING</button>
 			</div>
@@ -145,8 +145,8 @@ html.festival #festival-tag { display:inline-block; }
   const counts={'index.wasm':18,'index.pck':63};
   // Versi build dari hash isi file; di-stamp tools/stamp_loader.py tiap build.
   // Query ?v= mencegah cache browser mencampur chunk lama dan baru.
-  const BUILD_VERSION='565759882767-ff9a6dd1';
-  const EXPECTED={'index.wasm':{size:32012415,sha256:'ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0'},'index.pck':{size:118015208,sha256:'56575988276746f985297c99de8fa45baebd77433959be9550aad88c3fed939d'}};
+  const BUILD_VERSION='2821ecc5ae81-ff9a6dd1';
+  const EXPECTED={'index.wasm':{size:32012415,sha256:'ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0'},'index.pck':{size:118013544,sha256:'2821ecc5ae812b1456cc360dfbde9d097cb0b5832f3bf63a12f6017625102209'}};
   const VERSION=BUILD_VERSION+'-'+counts['index.pck']+'-'+EXPECTED['index.pck'].size;
   const origFetch=window.fetch.bind(window);
   // Approx total base64 chars (2.5M per chunk) for a smooth percentage.
@@ -345,7 +345,7 @@ html.festival #festival-tag { display:inline-block; }
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":118015208,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":118013544,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
