@@ -1,14 +1,14 @@
 {
-  "build": 1798555800,
-  "version": "2821ecc5ae81-ff9a6dd1",
+  "build": 1798559600,
+  "version": "8019e44f05d8-ff9a6dd1",
   "min_engine_version": "4.8",
   "min_permissions_version": 1,
   "requires_new_apk": false,
   "apk_url": "https://muse.ai/files/1603844402806822/1870516984069012/2dunutxfn5usbcmcz04sdm5w/MYTHARA-title-v346.apk",
   "apk_version_code": 4,
   "pck": {
-    "size": 118013544,
-    "sha256": "2821ecc5ae812b1456cc360dfbde9d097cb0b5832f3bf63a12f6017625102209",
+    "size": 118014904,
+    "sha256": "8019e44f05d8d6b5958eb02582a73d67fff444fa1ec6b16686fd3cbe584d0926",
     "chunks": [
       "chunks/index.pck.0.b64",
       "chunks/index.pck.1.b64",
@@ -75,5 +75,5 @@
       "chunks/index.pck.62.b64"
     ]
   },
-  "signature": "zaRF69WQJm9Ll34R+Twpd2W2T1AfF30zdMiYeWtBMTWLkWzhZ4MGlBizWHeZaaH9ypAzLGenlbEkSqMYnqPFCxmTDsOFC7X/c3JnVl5F60ltTdJBbRvb1CUZ6H24+2enycg3zwxXt94NeaAjdg4OMW1LFwpqZhXmFsEFVnFQNtetjxfmBAxxFM9V6HEK/7nsGwyZ2azllowxSi9m8uBgDvFjIRJdp9T1n7qk0AZMueQO5xgXxLwj8xrZMGJ06Qic8wr8FL9eWiWpy35hAvQn8UfKhXadzsa7+BkWNZT0W0Rm7GcHmh7C+7zMuFr//yInrJkT8TG3P3UrWgnu1CiItA=="
+  "signature": "NB0VU5sWrePTEuu6DdO7Qd+wgFbcOuJsiwQEcx2w6eWy+VFy3HCkVHnARdkTtH2yFH4uH2JrCvHOew0yE74JNTgjuX2nloEXXvjHfoCmjT94ZL/9p89u86+hWe0S2yYbJSUcLoKZAr2HS/IXRlrx9SYMbVu+J2lF6rv1ny0/kuxWhKeSyiH8u1FPuLIyso4bhlJg+2PMuSLUF9lBHxx0G0DOCNmI+tOdHf0khyit6RgV27M4rHM7MMcUiXhAdE9r3FNq2vEJIGOoU3TxiY0a03qqLJFrA6NS54MKdzx6hisF7Qj6vwyTQkwG/78hUMep0IwYwDdALygkF1kVk9Ydww=="
 }
